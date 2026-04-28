@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lodges and Cottages</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Brealls Resorts</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Lodges & Cottages</a>
+      <a href="booking.html">Book Now</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Available Lodges and Cottages</h2>
+    <div id="roomsContainer" class="grid"></div>
+  </div>
+
+  <script>
+    async function loadRooms() {
+      const container = document.getElementById('roomsContainer')
+
+      try {
+        const response = await fetch('/api/accommodations')
+        const rooms = await response.json()
+
+        if (!rooms.length) {
+          container.innerHTML = '<p>No accommodations found.</p>'
+          return
+        }
+
+        container.innerHTML = rooms.map(room => `
+          <div class="card">
+            <img src="${room.image || 'https://via.placeholder.com/400x250?text=Brealls+Resort'}" alt="${room.name}">
+            <h3>${room.name}</h3>
+            <p><strong>Type:</strong> ${room.type}</p>
+            <p><strong>Description:</strong> ${room.description || 'No description available'}</p>
+            <p><strong>Capacity:</strong> ${room.capacity_label || room.capacity + ' persons'}</p>
+            <p><strong>Price:</strong> ₱${room.price} per night</p>
+            <p><strong>Status:</strong> ${room.status}</p>
+          </div>
+        `).join('')
+      } catch (error) {
+        container.innerHTML = '<p>Failed to load accommodations.</p>'
+      }
+    }
+
+    loadRooms()
+  </script>
+</body>
+</html>

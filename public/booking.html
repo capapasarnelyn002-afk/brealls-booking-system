@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now - Brealls Resorts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Brealls Resorts</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Lodges & Cottages</a>
+      <a href="booking.html">Book Now</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h2>Booking Form</h2>
+      <p>Reserve your preferred room or cottage by filling out the form below.</p>
+
+      <form id="bookingForm">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+        <label for="accommodation_filter">Accommodation Category</label>
+        <select id="accommodation_filter">
+          <option value="all">Rooms & Cottages</option>
+          <option value="room">Rooms Only</option>
+          <option value="cottage">Cottages Only</option>
+        </select>
+
+        <label for="accommodation_id">Select Accommodation</label>
+        <select id="accommodation_id" name="accommodation_id" required>
+          <option value="">Select accommodation</option>
+        </select>
+
+        <label for="stay_type">Stay Type</label>
+        <select id="stay_type" name="stay_type" required>
+          <option value="overnight">Overnight</option>
+        </select>
+
+        <label for="check_in">Check-in Date</label>
+        <input type="date" id="check_in" name="check_in" required>
+
+        <label for="check_out">Check-out Date</label>
+        <input type="date" id="check_out" name="check_out" required>
+
+        <label for="guests">Number of Guests</label>
+        <input type="number" id="guests" name="guests" min="1" placeholder="Enter number of guests" required>
+
+        <label for="payment_method">Mode of Payment</label>
+        <select id="payment_method" name="payment_method" required>
+          <option value="Cash">Cash</option>
+          <option value="Gcash">GCash</option>
+        </select>
+
+        <div id="gcashFields" style="display: none;">
+          <label for="gcash_reference">GCash Reference</label>
+          <input type="text" id="gcash_reference" name="gcash_reference" placeholder="GCash reference will appear here" readonly>
+
+          <button type="button" id="connectGcashBtn">Connect to GCash</button>
+          <p style="font-size: 14px; margin-top: 8px;">
+            Demo flow only. Real direct GCash checkout needs merchant integration.
+          </p>
+        </div>
+
+        <button type="submit">Submit Booking</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>Brealls Resorts Booking System</p>
+  </footer>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

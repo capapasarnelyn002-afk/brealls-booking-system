@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Receipt - Brealls Resorts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Brealls Resorts</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">New Booking</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero" id="receiptBox">
+      <h2>Booking Receipt</h2>
+      <div id="receiptContent"></div>
+      <button class="btn" onclick="window.print()">Print Receipt</button>
+    </section>
+  </div>
+
+  <script>
+    function formatDate(value) {
+      if (!value) return '-'
+      return new Date(value).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
+    }
+
+    function formatDateTime(value) {
+      if (!value) return '-'
+      return new Date(value).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      })
+    }
+
+    const receiptData = JSON.parse(localStorage.getItem('bookingReceipt') || 'null')
+    const receiptContent = document.getElementById('receiptContent')
+
+    if (!receiptData) {
+      receiptContent.innerHTML = '<p>No receipt data found.</p>'
+    } else {
+      receiptContent.innerHTML = `
+        <p><strong>Receipt Number:</strong> ${receiptData.receiptNumber}</p>
+        <p><strong>Booking ID:</strong> ${receiptData.bookingId}</p>
+        <p><strong>Customer Name:</strong> ${receiptData.fullname}</p>
+        <p><strong>Email:</strong> ${receiptData.email}</p>
+        <p><strong>Phone:</strong> ${receiptData.phone}</p>
+        <p><strong>Accommodation:</strong> ${receiptData.accommodationName}</p>
+        <p><strong>Stay Type:</strong> ${receiptData.stayType}</p>
+        <p><strong>Check-in:</strong> ${formatDate(receiptData.checkIn)}</p>
+        <p><strong>Check-out:</strong> ${formatDate(receiptData.checkOut)}</p>
+        <p><strong>Guests:</strong> ${receiptData.guests}</p>
+        <p><strong>Mode of Payment:</strong> ${receiptData.paymentMethod}</p>
+        <p><strong>Payment Status:</strong> ${receiptData.paymentStatus}</p>
+        <p><strong>GCash Reference:</strong> ${receiptData.gcashReference || '-'}</p>
+        <p><strong>Total Amount:</strong> ₱${Number(receiptData.totalAmount).toFixed(2)}</p>
+        <p><strong>Booked On:</strong> ${formatDateTime(receiptData.bookedOn)}</p>
+      `
+    }
+  </script>
+</body>
+</html>
